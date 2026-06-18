@@ -1,0 +1,92 @@
+<form [formGroup]="userRegistrationForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-field">
+        <input type="text" formControlName="name" placeholder="Enter Name">
+
+        @if(name?.touched && name?.hasError('required')){
+        <p class="error-message">Name is Required</p>
+        }
+
+        @if(name?.touched && name?.hasError('minlength')){
+        <p class="error-message">Minimum 3 characters required</p>
+        }
+
+        @if(name?.touched && name?.hasError('noSpace')){
+        <p class="error-message">Space are not Allowed</p>
+        }
+    </div>
+
+    <div class="form-field">
+        <input type="text" formControlName="email" placeholder="Enter Email">
+
+        @if(email?.touched && email?.hasError('required')){
+        <p class="error-message">Email is Required</p>
+        }
+
+        @if(email?.touched && email?.hasError('email')){
+        <p class="error-message">Invalid email</p>
+        }
+    </div>
+
+
+    <div class="form-field">
+        <input type="number" formControlName="age" placeholder="Enter Age">
+        @if(age?.touched && age?.hasError('required')){
+        <p class="error-message">Age is Required</p>
+        }
+
+        @if(age?.touched && age?.hasError('invalidAge')){
+        <p class="error-message">Age must be 18 or Above</p>
+        }
+    </div>
+
+    <div class="form-field">
+        <input type="password" formControlName="password" placeholder="Enter Password">
+
+        @if(password?.touched && password?.hasError('required')){
+        <p class="error-message">Password is Required</p>
+        }
+
+        @if(password?.touched && password?.hasError('minlength')){
+        <p class="error-message">Minimum 6 characters required</p>
+        }
+
+        @if(password?.touched && password?.hasError('weakPassword')){
+        <p class="error-message"> Entered password should have At least:
+            1 Uppercase |
+            1 Lowercase |
+            1 Number |
+            1 Special Character </p>
+        }
+    </div>
+
+    <div class="form-field">
+        <input type="password" formControlName="confirmPassword" placeholder="Enter Confirm Password">
+
+        @if(
+        userRegistrationForm.hasError('passwordMissMatch') &&
+        userRegistrationForm.get('confirmPassword')?.touched
+        ){
+        <p class="error-message">Passwords do not match</p>
+        }
+    </div>
+
+    <div formArrayName="skills" class="form-field">
+        @for(skill of skills.controls; track $index){
+        <div class="form-field d-flex gap-10">
+            <input [formControlName]="$index" placeholder="Enter Skill">
+
+            <button (click)="removeSkill($index)">Remove</button>
+        </div>
+
+        }
+    </div>
+
+    <div class="d-flex gap-10">
+        <button type="button" (click)="addSkill()">Add Skill</button>
+
+        <button type="submit" [disabled]="userRegistrationForm.invalid">Submit</button>
+    </div>
+
+
+</form>

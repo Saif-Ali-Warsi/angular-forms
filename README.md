@@ -1,59 +1,96 @@
-# Forms
+# Angular Reactive Forms Practice
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.2.
+## Overview
 
-## Development server
+This project demonstrates Angular Reactive Forms by building a User Registration Form with validation, custom validators, dynamic form controls, and form state management.
 
-To start a local development server, run:
+The objective of this exercise was to understand how Angular handles form creation, validation, user interaction, and dynamic form structures using Reactive Forms.
 
-```bash
-ng serve
+## Features
+
+* User Registration Form
+* Built-in Validators
+* Custom Validators
+* Password Match Validation
+* Dynamic Skills Section using FormArray
+* Form State Tracking
+* Form Submission Handling
+
+## Concepts Covered
+
+### Reactive Forms
+
+* FormControl
+* FormGroup
+* FormBuilder
+
+### Built-in Validators
+
+* Validators.required
+* Validators.email
+* Validators.minLength
+
+### Form APIs
+
+* setValue()
+* patchValue()
+* reset()
+
+### Form State Management
+
+* valid / invalid
+* touched / untouched
+* dirty / pristine
+* valueChanges
+* statusChanges
+
+### Custom Validators
+
+#### Strong Password Validator
+
+Validates password strength by checking:
+
+* Uppercase Letter
+* Lowercase Letter
+* Number
+* Special Character
+
+#### Password Match Validator
+
+Implements cross-field validation to ensure:
+
+```text
+Password === Confirm Password
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+using a FormGroup-level validator.
 
-## Code scaffolding
+### Dynamic Forms with FormArray
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Implemented dynamic skill fields allowing users to:
 
-```bash
-ng generate component component-name
+* Add Skills
+* Remove Skills
+* Manage Multiple Entries Dynamically
+
+```ts
+skills: this.fb.array([
+  this.fb.control('')
+])
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Key Learnings
 
-```bash
-ng generate --help
-```
+* Difference between Template Driven Forms and Reactive Forms
+* Managing form state using FormControl and FormGroup
+* Creating forms efficiently with FormBuilder
+* Applying built-in and custom validators
+* Understanding control-level and form-level validation
+* Using setValue() and patchValue()
+* Tracking form changes with valueChanges
+* Monitoring validation state with statusChanges
+* Creating dynamic form fields using FormArray
 
-## Building
+## Outcome
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Built a reactive user registration form that demonstrates validation, custom validation logic, dynamic form controls, and form state management patterns commonly used in real-world Angular applications.
